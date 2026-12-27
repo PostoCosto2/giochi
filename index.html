@@ -15,10 +15,12 @@
     overscroll-behavior: none;
   }
   body {
-    /* Margini neri uguali sopra e sotto, anche con la barra del telefono */
-    --pad: max(14px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    /* Fascetta nera uguale sopra e sotto: in alto scende un po' sotto la
+       fotocamera anteriore, così il titolo non ci finisce sotto e non viene
+       coperto; in basso lascia lo stesso spazio. */
+    --fascetta: max(64px, env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
     height: 100dvh;
-    padding: var(--pad) 14px;
+    padding: var(--fascetta) 14px;
     display: flex; justify-content: center;
   }
   main {
@@ -89,7 +91,7 @@
 <main>
   <header>
     <h1><span>Gatto Arancione</span> <span>di Natale</span></h1>
-    <div class="version">ByCSD v1.0</div>
+    <div class="version">ByCSD v1.1</div>
   </header>
 
   <div class="hud" aria-live="off">
